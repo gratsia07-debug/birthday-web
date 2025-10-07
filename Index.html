@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💌 Happy Birthday, My Dearest! 💌</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-bg-main: #f8f6f9;
+      --color-card-bg: #FFFFFF;
+      --color-text-primary: #3a255d;
+      --color-text-secondary: #7f8c8d;
+      --color-accent-gold: #c6a77d;
+      --color-cta-primary: #728ecf;
+      --box-height: 250px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-image: url('bg1.jpg');
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      animation: moveBg 40s linear infinite;
+      overflow: hidden;
+    }
+
+    @keyframes moveBg {
+      0%   { background-position: left top; }
+      25%  { background-position: right top; }
+      50%  { background-position: right bottom; }
+      75%  { background-position: left bottom; }
+      100% { background-position: left top; }
+    }
+
+    @keyframes subtleFadeIn {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-wrapper {
+      padding: 40px;
+      max-width: 600px;
+      width: 90%;
+      background-color: var(--color-card-bg);
+      border-radius: 15px;
+      box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      animation: subtleFadeIn 1.2s ease-out 0.5s forwards;
+      border: 1px solid rgba(198, 167, 125, 0.5);
+      position: relative;
+      z-index: 2;
+    }
+
+    .card-header {
+      margin-bottom: 30px;
+      opacity: 0;
+      animation: subtleFadeIn 1s ease-out 1s forwards;
+    }
+    .card-header h2 {
+      font-family: 'Poppins', sans-serif;
+      color: var(--color-accent-gold);
+      font-size: 1.1em;
+      font-weight: 400;
+      margin-bottom: 5px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+    }
+    .card-header h1 {
+      font-family: 'Playfair Display', serif;
+      color: var(--color-text-primary);
+      font-size: 3.5em;
+      margin-top: 0;
+      line-height: 1.1;
+      text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.1);
+    }
+
+    .message-box {
+      background-color: #fcfcfc; 
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 25px;
+      border: 1px solid var(--color-text-secondary);
+      opacity: 0;
+      animation: subtleFadeIn 1s ease-out 1.4s forwards;
+      height: var(--box-height); 
+      overflow-y: auto;
+      overflow-x: hidden; /* ❌ hilangin scroll horizontal */
+      position: relative;
+    }
+
+    .message-content {
+      font-size: 1em;
+      line-height: 1.8;
+      color: var(--color-text-primary);
+      white-space: normal;  /* ✅ teks wrap otomatis */
+      word-wrap: break-word;
+      word-break: break-word;
+      text-align: left;
+    }
+
+    .typing-cursor { background-color: var(--color-accent-gold); }
+
+    .cta-button {
+      display: inline-block;
+      padding: 14px 40px;
+      margin-top: 15px;
+      border-radius: 50px;
+      background-color: var(--color-cta-primary); 
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+      text-transform: uppercase;
+      box-shadow: 0 6px 20px rgba(114, 142, 207, 0.4);
+      transition: all 0.3s;
+      opacity: 0;
+      animation: subtleFadeIn 1s ease-out 1.6s forwards;
+    }
+    .cta-button:hover {
+      background-color: var(--color-accent-gold);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 10px 20px rgba(198, 167, 125, 0.5);
+    }
+
+    .card-footer {
+      margin-top: 15px;
+      font-size: 0.85em;
+      color: var(--color-text-secondary);
+      opacity: 0;
+      animation: subtleFadeIn 1s ease-out 1.8s forwards;
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background-color: red;
+      top: -10px;
+      animation: fall 5s linear infinite;
+      z-index: 1;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(720deg);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .card-wrapper { padding: 25px 15px; width: 95%; }
+      .card-header h1 { font-size: 2.2em; }
+      .message-box { height: 280px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card-wrapper">
+    <div class="card-header">
+		<h2>TO MY DEAREST LOVE </h2>
+      <h1>HAPPY BIRTHDAY</h1>
+		<h2>CLARA OCTARA</h2>
+    </div>
+
+    <div class="message-box">
+      <p id="typed-message" class="message-content">
+        <span class="typing-cursor">|</span>
+      </p>
+    </div>
+
+     <a href="https://wa.me/6281328980064?text=Sayang%20aku%20sudah%20lihat%20ucapan%20ulang%20tahunnya%20sayang!%20Terima%20kasih" target="_blank" class="cta-button"> 
+      KIRIM BALASAN SPESIAL
+    </a>
+<a href="video.html" class="cta-button" style="margin-top:10px;">
+  Putar Video Spesial
+</a>
+    <div class="card-footer"> Forever Yours Sayangg</div>
+  </div>
+
+  <script>
+    // Efek mengetik
+    const messageText = `Selamat ulang Tahun yah yang ke 19 sayang, semoga apa yang kamu lakukan di buat Tuhan berhasil, makin deket sama Tuhan, makin jadi berkat dan di berkati,kuliah lancar sampai lulus dengan hasil maksimal cumlaude Amin dan aku selalu jadi suport system kamu sayang 
+Hmm berat yahh kuliahnya hehe... tapi kamu pasti bisa lewatin! Aku yakin dan percaya kamu kuat walaupun sedikit ada nangis ngeluh ugaa 
+If you tired, I'll be there for you... I LOVE MOREE SAYANG THAN U COULD EVER IMAGINE
+NOW AND FOREVER AND EVER 💕❤️`;
+
+    const targetElement = document.getElementById('typed-message');
+    const cursor = targetElement.querySelector('.typing-cursor');
+    let index = 0;
+
+    function typeMessage() {
+      if (index < messageText.length) {
+        let char = messageText.charAt(index);
+        if (char === '\n') {
+          targetElement.insertBefore(document.createElement('br'), cursor);
+        } else {
+          let span = document.createElement('span');
+          span.textContent = char;
+          targetElement.insertBefore(span, cursor);
+        }
+        index++;
+        setTimeout(typeMessage, 40);
+        targetElement.parentElement.scrollTop = targetElement.parentElement.scrollHeight;
+      } else {
+        cursor.style.display = 'none';
+      }
+    }
+    setTimeout(typeMessage, 1200);
+
+    // Confetti effect
+    function createConfetti() {
+      const confetti = document.createElement("div");
+      confetti.classList.add("confetti");
+      confetti.style.left = Math.random() * window.innerWidth + "px";
+      confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+      confetti.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      document.body.appendChild(confetti);
+      setTimeout(() => { confetti.remove(); }, 5000);
+    }
+    setInterval(createConfetti, 200);
+  </script>
+</body>
+</html>
